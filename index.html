@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Hossam Mohamed Eid | Portfolio</title>
+<meta name="description" content="Ahmed Hossam Mohamed Eid: an automatic waste bin that opens its own lid with an Arduino UNO, an HC-SR04 sensor and an SG90 servo. How it works, the parts it takes and what they cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F8;--surface:#FFFFFF;--ink:#172033;--muted:#5B6578;--line:#DCE2EA;--accent:#0E7C6B;--accent-soft:#E2F3EF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1522;--surface:#172033;--ink:#E8ECF2;--muted:#9AA5B8;--line:#2A3550;--accent:#3CC6AE;--accent-soft:#16342F;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.35}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center;padding:5rem 0}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:700}
+.hero p{color:var(--muted);margin-top:1rem;max-width:38ch}
+.photo{position:relative;justify-self:center}
+.photo img{width:min(220px,50vw);aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:6px solid var(--surface);position:relative;z-index:1}
+.photo::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed var(--accent);opacity:.5}
+section{padding:4rem 0;border-top:1px solid var(--line)}
+section h2{font-size:1.9rem;margin-bottom:2rem}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2rem}
+.project h3{font-size:1.35rem;margin-bottom:1rem}
+.project p{color:var(--muted)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.75rem}
+.spec{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem}
+.spec dt{font-size:.8rem;color:var(--muted)}
+.spec dd{font-size:.98rem;margin-top:.15rem}
+.steps{list-style:none;display:grid;gap:1.1rem;margin-top:.5rem}
+.steps li{position:relative;padding-inline-start:3rem;color:var(--muted);counter-increment:s}
+.steps{counter-reset:s}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.15rem;width:2rem;height:2rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:600 .95rem/1 Sora,sans-serif}
+.note{margin-top:1.5rem;padding:1rem 1.15rem;border-inline-start:3px solid var(--accent);background:var(--accent-soft);border-radius:8px;font-size:.95rem;color:var(--ink)}
+.note b{font-weight:600}
+figure.diagram{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+figure.diagram img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure.diagram figcaption{margin-top:1rem;color:var(--muted);font-size:.95rem;text-align:center}
+.legend{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.5rem;margin-top:1.5rem}
+.legend li{display:flex;gap:.65rem;align-items:baseline;font-size:.95rem;color:var(--muted)}
+.legend .n{flex:0 0 1.6rem;height:1.6rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:600 .85rem/1 Sora,sans-serif}
+.legend b{color:var(--ink);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:520px}
+th,td{padding:.8rem 1rem;text-align:start;border-bottom:1px solid var(--line)}
+thead th{font:600 .8rem/1.4 Sora,sans-serif;color:var(--muted);background:var(--bg)}
+tbody tr:last-child td{border-bottom:0}
+td.n{color:var(--muted);width:2.5rem}
+td.price{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem;margin-top:1.25rem}
+.total{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem}
+.total span{display:block;color:var(--muted);font-size:.85rem}
+.total strong{display:block;font:700 1.15rem/1.4 Sora,sans-serif;margin-top:.2rem}
+.total em{display:block;color:var(--muted);font-size:.8rem;font-style:normal;margin-top:.15rem}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.cert>a{display:block;line-height:0}
+.cert img{display:block;width:100%;height:auto;border-radius:8px}
+.cert figcaption{margin-top:.9rem;color:var(--muted);font-size:.95rem;text-align:center}
+.cert figcaption a{color:var(--accent);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent}
+.cert figcaption a:hover{border-color:var(--accent)}
+.cert-note{margin-top:1.25rem;color:var(--muted);font-size:.95rem}
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer p+p{margin-top:.4rem}
+@media (max-width:760px){
+ .hero{grid-template-columns:1fr;text-align:center;padding:2.5rem 0 3.5rem}
+ .hero p{margin-inline:auto}
+ .photo{order:-1}
+ .specs{grid-template-columns:1fr}
+ .legend{grid-template-columns:1fr}
+ .cert{padding:.6rem}
+ .project{padding:1.35rem}
+ section{padding:3rem 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div>
+<h1>Ahmed Hossam Mohamed Eid</h1>
+<p>سلة مهملات تفتح غطاها لوحدها.</p>
+</div>
+<div class="photo"><img src="photo.jpg" alt="Ahmed Hossam Mohamed Eid"></div>
+</header>
+
+<section id="project">
+<h2>المشروع</h2>
+<article class="project">
+<h3>سلة مهملات أوتوماتيكية</h3>
+<p>سلة مهملات بتفتح غطاها لوحدها: حساس <span dir="ltr">HC-SR04</span> في المقدمة بيحس إن إيد قرّبت، وسيرفو <span dir="ltr">SG90</span> بيرفع الغطا. الصفحة دي بتشرح طريقة عملها، والقطع اللي بتاخدها، وتكلفتها.</p>
+<dl class="specs">
+<div class="spec"><dt>الحساس</dt><dd><span dir="ltr">HC-SR04</span> بالموجات فوق الصوتية، في مقدمة السلة</dd></div>
+<div class="spec"><dt>الغطا</dt><dd>سيرفو <span dir="ltr">SG90</span> بيرفع الغطا</dd></div>
+<div class="spec"><dt>اللوحة</dt><dd><span dir="ltr">Arduino UNO</span>، على جنب السلة</dd></div>
+<div class="spec"><dt>التغذية</dt><dd>بطارية 9 فولت</dd></div>
+<div class="spec"><dt>الجسم</dt><dd>علبة بلاستيك 2 لتر بغطاها</dd></div>
+</dl>
+</article>
+</section>
+
+<section id="how">
+<h2>طريقة العمل</h2>
+<p><span dir="ltr">Arduino UNO</span> قاعد على جنب السلة وبيقرا حساس <span dir="ltr">HC-SR04</span> اللي في المقدمة. بطارية 9 فولت هي اللي بتغذي التوصيلة، والسلة نفسها علبة بلاستيك 2 لتر بغطاها.</p>
+<ol class="steps">
+<li>حساس <span dir="ltr">HC-SR04</span> اللي في المقدمة بيقيس المسافة قدام السلة.</li>
+<li>لما إيد تقرّب، <span dir="ltr">Arduino UNO</span> بيقرا التغيير وبيقوّل السيرفو يتحرك.</li>
+<li>سيرفو <span dir="ltr">SG90</span> بيلف ويرفع الغطا، فالزبالة بتتحط من غير ما حد يلمس السلة.</li>
+</ol>
+<div class="note"><b>اللي مش مذكور:</b> المسافة اللي الغطا بيفتح عندها، ومدة ما بيفضل مفتوح، وهل بيقفل لوحده، مش مذكورين. الصفحة سايبة الحاجات دي بره بدل ما تخمّن فيها.</div>
+</section>
+
+<section id="diagram">
+<h2>الرسم التوضيحي</h2>
+<figure class="diagram">
+<img src="diagram.png" alt="رسم توضيحي لتصميم السلة الأوتوماتيكية: حساس في المقدمة، غطا بسيرفو، لوحة أردوينو على الجنب، وبطارية">
+<figcaption>رسم توضيحي للتصميم. مش صورة لسلة متنفذة.</figcaption>
+</figure>
+<ul class="legend">
+<li><span class="n">1</span><span><b>إيد بتقرّب</b><br>اللي بيشغّل الغطا</span></li>
+<li><span class="n">2</span><span><b>حساس <span dir="ltr">HC-SR04</span></b><br>في مقدمة السلة</span></li>
+<li><span class="n">3</span><span><b>الغطا وسيرفو <span dir="ltr">SG90</span></b><br>السيرفو عند المفصلة</span></li>
+<li><span class="n">4</span><span><b><span dir="ltr">Arduino UNO</span></b><br>على جنب السلة</span></li>
+<li><span class="n">5</span><span><b>بطارية 9 فولت</b><br>في حامل بمفتاح</span></li>
+</ul>
+</section>
+
+<section id="parts">
+<h2>القطع والتكلفة</h2>
+<div class="note">كل رقم تحت تقدير تقريبي بالجنيه المصري. مفيش رقم منهم سعر من محل، والأسعار بتتغير.</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>#</th><th>القطعة</th><th>بتعمل إيه</th><th>تقدير</th></tr>
+</thead>
+<tbody>
+<tr><td class="n">1</td><td><span dir="ltr">Arduino UNO R3</span> (clone)</td><td>اللوحة اللي بتشغّل المشروع</td><td class="price">239 جنيه</td></tr>
+<tr><td class="n">2</td><td>كابل <span dir="ltr">USB</span> للبرمجة</td><td>بيوصّل اللوحة بالكمبيوتر</td><td class="price">30 جنيه</td></tr>
+<tr><td class="n">3</td><td>حساس <span dir="ltr">HC-SR04</span> بالموجات فوق الصوتية</td><td>بيقيس المسافة قدام السلة</td><td class="price">40 جنيه</td></tr>
+<tr><td class="n">4</td><td>سيرفو <span dir="ltr">SG90</span></td><td>الموتور الصغير اللي بيرفع الغطا</td><td class="price">80 جنيه</td></tr>
+<tr><td class="n">5</td><td>أسلاك توصيل، 40 سلكة</td><td>بتوصّل القطع باللوحة</td><td class="price">21 جنيه</td></tr>
+<tr><td class="n">6</td><td>بطارية 9 فولت</td><td>تغذية المشروع</td><td class="price">30 جنيه</td></tr>
+<tr><td class="n">7</td><td>حامل بطارية 9 فولت بمفتاح</td><td>شايل البطارية وبيشغّلها ويطفيها</td><td class="price">20 إلى 27 جنيه</td></tr>
+<tr><td class="n">8</td><td>وصلة توصيل للسيرفو</td><td>اختيارية، لو سلك السيرفو قصير ومش واصل للوحة</td><td class="price">40 جنيه</td></tr>
+<tr><td class="n">9</td><td>علبة بلاستيك 2 لتر بغطاها</td><td>جسم السلة، من محل أدوات منزلية</td><td class="price">40 إلى 70 جنيه</td></tr>
+<tr><td class="n">10</td><td><span dir="ltr">MDF</span> 3 مم، قطعة صغيرة</td><td>بلاطة تثبيت، من نجار. الكرتون بيعمل نفس الشغل ببلاش</td><td class="price">20 إلى 30 جنيه</td></tr>
+<tr><td class="n">11</td><td>مسدس شمع حراري</td><td>أداة بتفضل معاك وتستخدمها تاني، مش جزء من السلة</td><td class="price">135 جنيه</td></tr>
+</tbody>
+</table>
+</div>
+<div class="totals">
+<div class="total"><span>الأساسي</span><strong>520 إلى 567 جنيه</strong></div>
+<div class="total"><span>بالكرتون بدل الـ<span dir="ltr">MDF</span></span><strong>500 إلى 537 جنيه</strong></div>
+<div class="total"><span>وصلة السيرفو</span><strong>+40 جنيه</strong><em>اختيارية</em></div>
+<div class="total"><span>مسدس الشمع الحراري</span><strong>+135 جنيه</strong><em>اختياري، وبيتكرر استخدامه</em></div>
+</div>
+<p class="cert-note">وصلة السيرفو اختيارية، وبتتحتاج بس لو سلك السيرفو مش واصل للوحة. مسدس الشمع الحراري أداة بتفضل معاك لمشاريع تانية. الكرتون بيعمل شغل الـ<span dir="ltr">MDF</span> وببلاش، عشان كده الإجماليات مكتوبة بالحالتين.</p>
+</section>
+
+<section id="certificates">
+<h2>الشهادة</h2>
+<figure class="cert">
+<a href="certificate-create-digital-content.png" target="_blank" rel="noopener"><img src="certificate-create-digital-content.png" alt="شهادة Create Digital Content, Communicate and Collaborate Online من Cisco Networking Academy"></a>
+<figcaption dir="ltr">Create Digital Content, Communicate and Collaborate Online &middot; Cisco Networking Academy &middot; 03 Dec 2026 &middot; <a href="certificate-create-digital-content.png" target="_blank" rel="noopener">عرض بحجم كامل</a></figcaption>
+</figure>
+<p class="cert-note">الشهادة صادرة باسمه الكامل، <span dir="ltr">Ahmed Hossam Mohamed Eid Abdelwahed</span>، والصفحة بتستخدم الاسم المختصر.</p>
+</section>
+
+<footer>
+<p>الأسعار تقديرات بالجنيه المصري، مش أسعار من محل.</p>
+</footer>
+
+</div>
+</body>
+</html>
